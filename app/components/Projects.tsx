@@ -102,7 +102,7 @@ const Projects: React.FC = () => {
                 </p>
               )}
 
-              <div className="mt-auto flex flex-wrap gap-3 pt-4">
+              <div className="mt-3 flex flex-wrap gap-3 pt-0">
                 <a
                   href={project.live}
                   target="_blank"
