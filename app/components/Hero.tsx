@@ -27,13 +27,14 @@ const Hero: React.FC = () => {
 
       {/* Job title */}
       <p className="text-xl md:text-2xl text-gray-300 mb-6">
-        Front-End Developer & IT Engineer
+        IT Engineer | Front-End Developer | Aspiring Full-Stack Developer
       </p>
 
       {/* Short tagline */}
       <p className="text-gray-400 mb-8 max-w-lg">
-        I create modern, responsive, and user-friendly web applications using
-        React and Next.js.
+        I build modern, responsive, and user-friendly web applications using
+        React and Next.js, with hands-on experience in back-end development
+        using C#, ASP.NET Core, and SQL Server.
       </p>
 
       {/* Action buttons */}
