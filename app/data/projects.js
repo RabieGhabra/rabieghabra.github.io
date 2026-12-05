@@ -1,27 +1,27 @@
 const projects = [
   {
-  title: "MovieApp",
-  tech: "React 19, Vite, JavaScript, C#, ASP.NET Core 10, Entity Framework Core 10, SQL Server",
-  live: "https://rabieghabra.github.io/MovieApp/",
-  github: "https://github.com/RabieGhabra/MovieApp",
-  image: "/images/movieapp.png",
-  notes:
-    "Full-Stack Movie Booking Application featuring movie browsing, showtimes, user authentication, and booking functionality.",
+    title: "MovieApp",
+    tech: "React 19, Vite, JavaScript, C#, ASP.NET Core 10, Entity Framework Core 10, SQL Server",
+    live: "https://rabieghabra.github.io/MovieApp/",
+    github: "https://github.com/RabieGhabra/MovieApp",
+    image: "/images/movieapp.png",
+    notes:
+      "Full-Stack Movie Booking Application featuring movie browsing, showtimes, user authentication, and booking functionality.",
+    pages: [
+      {
+        title: "Login",
+        url: "https://rabieghabra.github.io/MovieApp/login",
+      },
+      {
+        title: "Register",
+        url: "https://rabieghabra.github.io/MovieApp/register",
+      },
+      {
+        title: "Showtimes",
+        url: "https://rabieghabra.github.io/MovieApp/Showtimes",
+      },
+    ],
   },
-  pages: [
-  {
-    title: "Login",
-    url: "https://rabieghabra.github.io/MovieApp/login",
-  },
-  {
-    title: "Register",
-    url: "https://rabieghabra.github.io/MovieApp/register",
-  },
-  {
-    title: "Showtimes",
-    url: "https://rabieghabra.github.io/MovieApp/Showtimes",
-  },
-],
   {
     title: "Danube Website",
     tech: "Next.js, React, TypeScript, Tailwind CSS",
