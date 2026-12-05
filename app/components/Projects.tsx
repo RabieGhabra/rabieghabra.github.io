@@ -51,6 +51,7 @@ const Projects: React.FC = () => {
   const directLinkProjects = [
     "Zahrat Al-Rawdah Website",
     "School Management Dashboard",
+    "MovieApp",
   ];
 
   const renderDirectLinks = (pages: ProjectPage[]) => (
