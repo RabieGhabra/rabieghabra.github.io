@@ -8,6 +8,20 @@ const projects = [
   notes:
     "Full-Stack Movie Booking Application featuring movie browsing, showtimes, user authentication, and booking functionality.",
   },
+  pages: [
+  {
+    title: "Login",
+    url: "https://rabieghabra.github.io/MovieApp/login",
+  },
+  {
+    title: "Register",
+    url: "https://rabieghabra.github.io/MovieApp/register",
+  },
+  {
+    title: "Showtimes",
+    url: "https://rabieghabra.github.io/MovieApp/Showtimes",
+  },
+],
   {
     title: "Danube Website",
     tech: "Next.js, React, TypeScript, Tailwind CSS",
