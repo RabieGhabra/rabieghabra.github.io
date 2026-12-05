@@ -74,7 +74,25 @@ const Projects: React.FC = () => {
   );
 
   const renderProject = (project: Project) => {
-    const pages = project.pages || [];
+    const pages =
+      project.pages ||
+      (project.title === "MovieApp"
+        ? [
+            {
+              title: "Login",
+              url: "https://rabieghabra.github.io/MovieApp/login",
+            },
+            {
+              title: "Register",
+              url: "https://rabieghabra.github.io/MovieApp/register",
+            },
+            {
+              title: "Showtimes",
+              url: "https://rabieghabra.github.io/MovieApp/Showtimes",
+            },
+          ]
+        : []);
+
     const useDirectLinks = directLinkProjects.includes(project.title);
     const activeTab = activeTabs[project.title] || "Product";
 
@@ -103,7 +121,13 @@ const Projects: React.FC = () => {
                 </p>
               )}
 
-              <div className="mt-3 flex flex-wrap gap-3 pt-0">
+              <div
+                className={`flex flex-wrap gap-3 ${
+                  project.title === "MovieApp"
+                    ? "mt-3 pt-0"
+                    : "mt-auto pt-4"
+                }`}
+              >
                 <a
                   href={project.live}
                   target="_blank"
@@ -123,58 +147,61 @@ const Projects: React.FC = () => {
                 </a>
               </div>
 
-              {pages.length > 0 && (
-                <div className="mt-4 border-t border-gray-700 pt-4">
-                  <h4 className="mb-3 text-lg font-semibold text-white">
-                    Explore Different Pages of this project:
-                  </h4>
+              {pages.length > 0 &&
+                (useDirectLinks ? (
+                  renderDirectLinks(pages)
+                ) : (
+                  <div className="mt-4 border-t border-gray-700 pt-4">
+                    <h4 className="mb-3 text-lg font-semibold text-white">
+                      Explore Different Pages of this project:
+                    </h4>
 
-                  <div className="mb-4 flex flex-wrap gap-2">
-                    {Object.keys(pageGroups).map((group) => (
-                      <button
-                        key={group}
-                        type="button"
-                        onClick={() =>
-                          setActiveTabs((previous) => ({
-                            ...previous,
-                            [project.title]: group,
-                          }))
-                        }
-                        className={`cursor-pointer rounded-lg px-3 py-2 text-sm font-medium transition ${
-                          activeTab === group
-                            ? "bg-blue-600 text-white"
-                            : "bg-gray-700 text-gray-300 hover:bg-gray-600"
-                        }`}
-                      >
-                        {group}
-                      </button>
-                    ))}
+                    <div className="mb-4 flex flex-wrap gap-2">
+                      {Object.keys(pageGroups).map((group) => (
+                        <button
+                          key={group}
+                          type="button"
+                          onClick={() =>
+                            setActiveTabs((previous) => ({
+                              ...previous,
+                              [project.title]: group,
+                            }))
+                          }
+                          className={`cursor-pointer rounded-lg px-3 py-2 text-sm font-medium transition ${
+                            activeTab === group
+                              ? "bg-blue-600 text-white"
+                              : "bg-gray-700 text-gray-300 hover:bg-gray-600"
+                          }`}
+                        >
+                          {group}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-2 min-[640px]:grid-cols-2">
+                      {visiblePages.map((page) => (
+                        <a
+                          key={page.url}
+                          href={page.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center justify-between gap-3 rounded-lg border border-gray-700 bg-gray-900/60 p-3 transition hover:border-blue-500 hover:bg-gray-700"
+                        >
+                          <span className="text-sm text-gray-200">
+                            {page.title}
+                          </span>
+                          <span className="shrink-0 text-blue-400">↗</span>
+                        </a>
+                      ))}
+                    </div>
+
+                    {visiblePages.length === 0 && (
+                      <p className="text-sm text-gray-400">
+                        No pages in this category.
+                      </p>
+                    )}
                   </div>
-
-                  <div className="grid grid-cols-1 gap-2 min-[640px]:grid-cols-2">
-                    {visiblePages.map((page) => (
-                      <a
-                        key={page.url}
-                        href={page.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-between gap-3 rounded-lg border border-gray-700 bg-gray-900/60 p-3 transition hover:border-blue-500 hover:bg-gray-700"
-                      >
-                        <span className="text-sm text-gray-200">
-                          {page.title}
-                        </span>
-                        <span className="shrink-0 text-blue-400">↗</span>
-                      </a>
-                    ))}
-                  </div>
-
-                  {visiblePages.length === 0 && (
-                    <p className="text-sm text-gray-400">
-                      No pages in this category.
-                    </p>
-                  )}
-                </div>
-              )}
+                ))}
             </div>
 
             {project.image && (
